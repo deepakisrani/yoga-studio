@@ -3,14 +3,10 @@ import PageLayout from "./components/layout/PageLayout";
 import HomePage from "./pages/HomePage";
 import ClassesPage from "./pages/ClassesPage";
 import ClassDetailPage from "./pages/ClassDetailPage";
-
-function Placeholder({ name }) {
-  return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-      <h1 className="font-serif text-3xl text-sage-900">{name}</h1>
-    </div>
-  );
-}
+import AboutPage from "./pages/AboutPage";
+import InstructorsPage from "./pages/InstructorsPage";
+import FaqPage from "./pages/FaqPage";
+import ContactPage from "./pages/ContactPage";
 
 export default function App() {
   return (
@@ -20,10 +16,10 @@ export default function App() {
           <Route path="/" element={<HomePage />} />
           <Route path="/classes" element={<ClassesPage />} />
           <Route path="/classes/:slug" element={<ClassDetailPage />} />
-          <Route path="/about" element={<Placeholder name="About" />} />
-          <Route path="/instructors" element={<Placeholder name="Instructors" />} />
-          <Route path="/faq" element={<Placeholder name="FAQ" />} />
-          <Route path="/contact" element={<Placeholder name="Contact" />} />
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="/instructors" element={<InstructorsPage />} />
+          <Route path="/faq" element={<FaqPage />} />
+          <Route path="/contact" element={<ContactPage />} />
         </Route>
       </Routes>
     </BrowserRouter>
