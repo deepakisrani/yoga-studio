@@ -1,6 +1,8 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import PageLayout from "./components/layout/PageLayout";
 import HomePage from "./pages/HomePage";
+import ClassesPage from "./pages/ClassesPage";
+import ClassDetailPage from "./pages/ClassDetailPage";
 
 function Placeholder({ name }) {
   return (
@@ -16,8 +18,8 @@ export default function App() {
       <Routes>
         <Route element={<PageLayout />}>
           <Route path="/" element={<HomePage />} />
-          <Route path="/classes" element={<Placeholder name="Classes" />} />
-          <Route path="/classes/:slug" element={<Placeholder name="Class Detail" />} />
+          <Route path="/classes" element={<ClassesPage />} />
+          <Route path="/classes/:slug" element={<ClassDetailPage />} />
           <Route path="/about" element={<Placeholder name="About" />} />
           <Route path="/instructors" element={<Placeholder name="Instructors" />} />
           <Route path="/faq" element={<Placeholder name="FAQ" />} />
