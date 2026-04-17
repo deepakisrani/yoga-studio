@@ -1,4 +1,5 @@
 import { useState } from "react";
+import content from "../../data/content.json";
 
 export default function InstructorCard({ instructor }) {
   const [expanded, setExpanded] = useState(false);
@@ -6,7 +7,7 @@ export default function InstructorCard({ instructor }) {
   return (
     <div className="bg-white border border-sage-100 rounded-xl overflow-hidden">
       <div className="bg-gradient-to-br from-sage-100 to-sage-300 h-48 flex items-center justify-center">
-        <span className="text-sage-500/60 text-sm">Photo</span>
+        <span className="text-sage-500/60 text-sm">{content.instructors.photoPlaceholder}</span>
       </div>
       <div className="p-6">
         <h3 className="font-serif text-xl font-bold text-sage-900 mb-1">
@@ -36,7 +37,7 @@ export default function InstructorCard({ instructor }) {
           onClick={() => setExpanded(!expanded)}
           className="text-sm font-medium text-sage-900 hover:text-sage-500 transition-colors"
         >
-          {expanded ? "Show less" : "Read full bio"} &rarr;
+          {expanded ? content.instructors.showLess : content.instructors.readBio} &rarr;
         </button>
 
         {instructor.socialLinks?.instagram && (
@@ -47,7 +48,7 @@ export default function InstructorCard({ instructor }) {
               rel="noopener noreferrer"
               className="text-xs text-sage-500 hover:text-sage-900 transition-colors"
             >
-              Instagram &rarr;
+              {content.instructors.instagram} &rarr;
             </a>
           </div>
         )}

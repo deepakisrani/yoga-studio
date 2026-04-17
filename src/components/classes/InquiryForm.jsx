@@ -1,6 +1,9 @@
 import { useState } from "react";
 import FormField from "../ui/FormField";
 import Button from "../ui/Button";
+import content from "../../data/content.json";
+
+const { forms } = content;
 
 export default function InquiryForm({ cohortTitle }) {
   const [formData, setFormData] = useState({
@@ -15,11 +18,11 @@ export default function InquiryForm({ cohortTitle }) {
 
   function validate() {
     const newErrors = {};
-    if (!formData.name.trim()) newErrors.name = "Name is required";
+    if (!formData.name.trim()) newErrors.name = forms.validation.nameRequired;
     if (!formData.email.trim()) {
-      newErrors.email = "Email is required";
+      newErrors.email = forms.validation.emailRequired;
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
-      newErrors.email = "Please enter a valid email";
+      newErrors.email = forms.validation.emailInvalid;
     }
     return newErrors;
   }
@@ -75,10 +78,10 @@ export default function InquiryForm({ cohortTitle }) {
     return (
       <div className="bg-sage-100 rounded-xl p-8 text-center">
         <h3 className="font-serif text-2xl font-bold text-sage-900 mb-2">
-          Thanks for your interest!
+          {forms.inquiry.successHeading}
         </h3>
         <p className="text-sage-500">
-          We&apos;ll be in touch within 24 hours with enrollment details.
+          {forms.inquiry.successText}
         </p>
       </div>
     );
@@ -90,7 +93,7 @@ export default function InquiryForm({ cohortTitle }) {
         Join {cohortTitle}
       </h3>
       <p className="text-sm text-sage-500 mb-6">
-        Fill out the form below and we&apos;ll reach out with next steps.
+        {forms.inquiry.formSubtext}
       </p>
 
       <div className="space-y-4">
@@ -106,49 +109,48 @@ export default function InquiryForm({ cohortTitle }) {
         </div>
 
         <FormField
-          label="Name"
+          label={forms.labels.name}
           name="name"
           required
           value={formData.name}
           onChange={handleChange}
           error={errors.name}
-          placeholder="Your full name"
+          placeholder={forms.placeholders.name}
         />
         <FormField
-          label="Email"
+          label={forms.labels.email}
           name="email"
           type="email"
           required
           value={formData.email}
           onChange={handleChange}
           error={errors.email}
-          placeholder="you@example.com"
+          placeholder={forms.placeholders.email}
         />
         <FormField
-          label="Phone"
+          label={forms.labels.phone}
           name="phone"
           type="tel"
           value={formData.phone}
           onChange={handleChange}
-          placeholder="Optional"
+          placeholder={forms.placeholders.phone}
         />
         <FormField
-          label="Tell us about your experience"
+          label={forms.labels.experience}
           name="message"
           type="textarea"
           value={formData.message}
           onChange={handleChange}
-          placeholder="Any yoga experience? What are you hoping to get from this cohort?"
+          placeholder={forms.placeholders.experience}
         />
 
         <Button type="submit" disabled={status === "submitting"}>
-          {status === "submitting" ? "Sending..." : "Send Inquiry"}
+          {status === "submitting" ? forms.sending : forms.inquiry.submitButton}
         </Button>
 
         {status === "error" && (
           <p className="text-sm text-red-600">
-            Something went wrong. Please try again or email us at
-            hello@theyogastudio.com.
+            {forms.submitError}
           </p>
         )}
       </div>

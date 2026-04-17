@@ -1,0 +1,165 @@
+{
+  "site": {
+    "name": "The Yoga Studio",
+    "email": "hello@theyogastudio.com",
+    "instagramUrl": "https://instagram.com",
+    "copyright": "The Yoga Studio. All rights reserved."
+  },
+  "nav": {
+    "links": [
+      { "to": "/", "label": "Home" },
+      { "to": "/classes", "label": "Classes" },
+      { "to": "/about", "label": "About" },
+      { "to": "/instructors", "label": "Instructors" },
+      { "to": "/faq", "label": "FAQ" },
+      { "to": "/contact", "label": "Contact" }
+    ],
+    "toggleMenuLabel": "Toggle menu"
+  },
+  "footer": {
+    "tagline": "Online yoga cohorts that build community, consistency, and a practice you can sustain.",
+    "quickLinksHeading": "Quick Links",
+    "contactHeading": "Get in Touch",
+    "instagramLabel": "Instagram"
+  },
+  "home": {
+    "hero": {
+      "heading": "Find Your Practice",
+      "subheading": "Online yoga cohorts starting monthly. Join a supportive community, build consistency, and deepen your practice \u2014 from anywhere.",
+      "cta": "Explore Classes",
+      "imagePlaceholder": "Hero Image"
+    },
+    "cohorts": {
+      "heading": "This Month's Cohorts",
+      "subtitle": "New cohorts start every month. Find the practice that fits your level and schedule."
+    },
+    "instructorSpotlight": {
+      "heading": "Meet Your Instructor",
+      "viewProfileLink": "View full profile"
+    },
+    "testimonials": {
+      "heading": "What Our Students Say"
+    },
+    "cta": {
+      "heading": "Ready to Begin?",
+      "text": "Join this month's cohort and start building a practice that lasts.",
+      "button": "View All Classes"
+    }
+  },
+  "classes": {
+    "heading": "Current Cohorts",
+    "subtitle": "New cohorts start every month. Pick the one that fits your level and schedule.",
+    "learnMore": "Learn More",
+    "learnMoreArrow": "Learn more",
+    "imagePlaceholder": "Class Image"
+  },
+  "classDetail": {
+    "notFound": {
+      "heading": "Class Not Found",
+      "text": "This cohort may have ended or the link may be incorrect.",
+      "button": "View Current Classes"
+    },
+    "imagePlaceholder": "Class Image",
+    "spotsAvailable": "Spots available",
+    "aboutHeading": "About This Cohort",
+    "scheduleHeading": "Schedule",
+    "instructorHeading": "Instructor",
+    "viewProfile": "View profile",
+    "joinButton": "Join This Cohort"
+  },
+  "about": {
+    "heading": "About The Yoga Studio",
+    "subtitle": "Building a yoga practice that fits your life.",
+    "story": {
+      "heading": "Our Story",
+      "paragraphs": [
+        "The Yoga Studio started with a simple idea: yoga should be accessible, consistent, and community-driven \u2014 even when practiced from home. We saw too many students start with enthusiasm but lose momentum without structure or support.",
+        "Our monthly cohort model changes that. Instead of dropping in and out of random classes, you join a small group that practices together for four weeks. You show up at the same time, with the same people, guided by the same instructor. Consistency becomes natural."
+      ]
+    },
+    "philosophy": {
+      "heading": "Our Philosophy",
+      "paragraphs": [
+        "We believe yoga is not about flexibility or Instagram-worthy poses. It\u2019s about showing up \u2014 for yourself, regularly, with intention. Our classes meet you where you are.",
+        "Every cohort is designed to build progressively. Week one is never the same as week four. You finish each month measurably stronger in your practice."
+      ]
+    },
+    "whyCohorts": {
+      "heading": "Why Cohorts?",
+      "cards": [
+        {
+          "title": "Consistency",
+          "text": "A fixed schedule with a set group means you actually show up. No more \u201cI\u2019ll do it tomorrow.\u201d"
+        },
+        {
+          "title": "Community",
+          "text": "Practice with the same people every session. Build connections that extend beyond the mat."
+        },
+        {
+          "title": "Progression",
+          "text": "Each week builds on the last. You don\u2019t just attend classes \u2014 you grow through a structured curriculum."
+        }
+      ]
+    },
+    "cta": "Explore This Month's Cohorts"
+  },
+  "instructors": {
+    "heading": "Our Instructors",
+    "subtitle": "Experienced teachers dedicated to guiding your practice.",
+    "readBio": "Read full bio",
+    "showLess": "Show less",
+    "instagram": "Instagram",
+    "photoPlaceholder": "Photo"
+  },
+  "faq": {
+    "heading": "Frequently Asked Questions",
+    "subtitle": "Everything you need to know about our online yoga cohorts.",
+    "stillHaveQuestions": "Still have questions? We\u2019d love to hear from you.",
+    "contactButton": "Contact Us"
+  },
+  "contact": {
+    "heading": "Get in Touch",
+    "subtitle": "Questions about our cohorts, scheduling, or anything else? We'd love to hear from you.",
+    "emailHeading": "Email",
+    "responseTimeHeading": "Response Time",
+    "responseTimeText": "We respond to all inquiries within 24 hours.",
+    "followUsHeading": "Follow Us",
+    "instagram": "Instagram"
+  },
+  "forms": {
+    "labels": {
+      "name": "Name",
+      "email": "Email",
+      "phone": "Phone",
+      "message": "Message",
+      "experience": "Tell us about your experience"
+    },
+    "placeholders": {
+      "name": "Your full name",
+      "email": "you@example.com",
+      "phone": "Optional",
+      "message": "How can we help?",
+      "experience": "Any yoga experience? What are you hoping to get from this cohort?"
+    },
+    "validation": {
+      "nameRequired": "Name is required",
+      "emailRequired": "Email is required",
+      "emailInvalid": "Please enter a valid email",
+      "messageRequired": "Message is required"
+    },
+    "submitError": "Something went wrong. Please try again or email us at hello@theyogastudio.com.",
+    "sending": "Sending...",
+    "inquiry": {
+      "successHeading": "Thanks for your interest!",
+      "successText": "We'll be in touch within 24 hours with enrollment details.",
+      "formSubtext": "Fill out the form below and we'll reach out with next steps.",
+      "submitButton": "Send Inquiry",
+      "defaultCohort": "General Inquiry"
+    },
+    "contact": {
+      "successHeading": "Message Sent!",
+      "successText": "Thanks for reaching out. We'll get back to you within 24 hours.",
+      "submitButton": "Send Message"
+    }
+  }
+}

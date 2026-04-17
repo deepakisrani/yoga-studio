@@ -1,14 +1,8 @@
 import { useState } from "react";
 import { Link, NavLink } from "react-router-dom";
+import content from "../../data/content.json";
 
-const navLinks = [
-  { to: "/", label: "Home" },
-  { to: "/classes", label: "Classes" },
-  { to: "/about", label: "About" },
-  { to: "/instructors", label: "Instructors" },
-  { to: "/faq", label: "FAQ" },
-  { to: "/contact", label: "Contact" },
-];
+const { nav, site } = content;
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -18,12 +12,12 @@ export default function Navbar() {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           <Link to="/" className="font-serif text-xl font-bold text-sage-900">
-            The Yoga Studio
+            {site.name}
           </Link>
 
           {/* Desktop nav */}
           <div className="hidden md:flex items-center gap-8">
-            {navLinks.map((link) => (
+            {nav.links.map((link) => (
               <NavLink
                 key={link.to}
                 to={link.to}
@@ -44,7 +38,7 @@ export default function Navbar() {
           <button
             onClick={() => setIsOpen(!isOpen)}
             className="md:hidden p-2 text-sage-500 hover:text-sage-900"
-            aria-label="Toggle menu"
+            aria-label={nav.toggleMenuLabel}
           >
             <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               {isOpen ? (
@@ -59,7 +53,7 @@ export default function Navbar() {
         {/* Mobile menu */}
         {isOpen && (
           <div className="md:hidden pb-4 space-y-2">
-            {navLinks.map((link) => (
+            {nav.links.map((link) => (
               <NavLink
                 key={link.to}
                 to={link.to}

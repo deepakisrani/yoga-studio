@@ -3,6 +3,9 @@ import InquiryForm from "../components/classes/InquiryForm";
 import Button from "../components/ui/Button";
 import cohorts from "../data/cohorts";
 import instructors from "../data/instructors";
+import content from "../data/content.json";
+
+const { classDetail } = content;
 
 export default function ClassDetailPage() {
   const { slug } = useParams();
@@ -12,12 +15,12 @@ export default function ClassDetailPage() {
     return (
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 text-center">
         <h1 className="font-serif text-3xl font-bold text-sage-900 mb-4">
-          Class Not Found
+          {classDetail.notFound.heading}
         </h1>
         <p className="text-sage-500 mb-8">
-          This cohort may have ended or the link may be incorrect.
+          {classDetail.notFound.text}
         </p>
-        <Button to="/classes">View Current Classes</Button>
+        <Button to="/classes">{classDetail.notFound.button}</Button>
       </div>
     );
   }
@@ -27,7 +30,7 @@ export default function ClassDetailPage() {
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
       <div className="bg-gradient-to-br from-sage-100 to-sage-300 rounded-2xl h-64 flex items-center justify-center mb-8">
-        <span className="text-sage-500/60 text-sm">Class Image</span>
+        <span className="text-sage-500/60 text-sm">{classDetail.imagePlaceholder}</span>
       </div>
 
       <div className="mb-8">
@@ -40,7 +43,7 @@ export default function ClassDetailPage() {
           </span>
           {cohort.spotsAvailable && (
             <span className="text-xs font-medium text-sage-500">
-              Spots available
+              {classDetail.spotsAvailable}
             </span>
           )}
         </div>
@@ -52,7 +55,7 @@ export default function ClassDetailPage() {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
         <div className="md:col-span-2">
           <h2 className="font-serif text-xl font-bold text-sage-900 mb-3">
-            About This Cohort
+            {classDetail.aboutHeading}
           </h2>
           <p className="text-sage-500 leading-relaxed">
             {cohort.detailedDescription}
@@ -61,7 +64,7 @@ export default function ClassDetailPage() {
         <div className="space-y-4">
           <div className="bg-sage-100 rounded-xl p-6">
             <h3 className="text-sm font-semibold text-sage-900 mb-3">
-              Schedule
+              {classDetail.scheduleHeading}
             </h3>
             <p className="text-sm text-sage-500">{cohort.schedule.days}</p>
             <p className="text-sm text-sage-500">
@@ -72,14 +75,14 @@ export default function ClassDetailPage() {
           {instructor && (
             <div className="bg-sage-100 rounded-xl p-6">
               <h3 className="text-sm font-semibold text-sage-900 mb-2">
-                Instructor
+                {classDetail.instructorHeading}
               </h3>
               <p className="text-sm text-sage-500 mb-1">{instructor.name}</p>
               <Link
                 to="/instructors"
                 className="text-xs font-medium text-sage-900 hover:text-sage-500 transition-colors"
               >
-                View profile &rarr;
+                {classDetail.viewProfile} &rarr;
               </Link>
             </div>
           )}
@@ -87,7 +90,7 @@ export default function ClassDetailPage() {
             href="#inquiry"
             className="block text-center bg-sage-900 text-sage-50 px-5 py-3 rounded-md text-sm font-medium hover:bg-sage-500 transition-colors"
           >
-            Join This Cohort
+            {classDetail.joinButton}
           </a>
         </div>
       </div>

@@ -1,10 +1,11 @@
 import { Link } from "react-router-dom";
+import content from "../../data/content.json";
 
 export default function CohortCard({ cohort }) {
   return (
     <div className="bg-white rounded-xl overflow-hidden border border-sage-100 hover:shadow-md transition-shadow">
       <div className="bg-gradient-to-br from-sage-100 to-sage-300 h-48 flex items-center justify-center">
-        <span className="text-sage-500/60 text-sm">Class Image</span>
+        <span className="text-sage-500/60 text-sm">{content.classes.imagePlaceholder}</span>
       </div>
       <div className="p-6">
         <div className="flex items-center gap-2 mb-3">
@@ -29,7 +30,7 @@ export default function CohortCard({ cohort }) {
           to={`/classes/${cohort.slug}`}
           className="inline-block bg-sage-900 text-sage-50 px-5 py-2 rounded-md text-sm font-medium hover:bg-sage-500 transition-colors"
         >
-          Learn More
+          {content.classes.learnMore}
         </Link>
       </div>
     </div>

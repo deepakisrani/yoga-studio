@@ -1,6 +1,9 @@
 import { useState } from "react";
 import FormField from "../ui/FormField";
 import Button from "../ui/Button";
+import content from "../../data/content.json";
+
+const { forms } = content;
 
 export default function ContactForm() {
   const [formData, setFormData] = useState({
@@ -15,13 +18,13 @@ export default function ContactForm() {
 
   function validate() {
     const newErrors = {};
-    if (!formData.name.trim()) newErrors.name = "Name is required";
+    if (!formData.name.trim()) newErrors.name = forms.validation.nameRequired;
     if (!formData.email.trim()) {
-      newErrors.email = "Email is required";
+      newErrors.email = forms.validation.emailRequired;
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
-      newErrors.email = "Please enter a valid email";
+      newErrors.email = forms.validation.emailInvalid;
     }
-    if (!formData.message.trim()) newErrors.message = "Message is required";
+    if (!formData.message.trim()) newErrors.message = forms.validation.messageRequired;
     return newErrors;
   }
 
@@ -54,7 +57,7 @@ export default function ContactForm() {
           email: formData.email,
           phone: formData.phone,
           message: formData.message,
-          cohort: "General Inquiry",
+          cohort: forms.inquiry.defaultCohort,
           secret: import.meta.env.VITE_FORM_SECRET,
         }),
       });
@@ -76,10 +79,10 @@ export default function ContactForm() {
     return (
       <div className="bg-sage-100 rounded-xl p-8 text-center">
         <h3 className="font-serif text-2xl font-bold text-sage-900 mb-2">
-          Message Sent!
+          {forms.contact.successHeading}
         </h3>
         <p className="text-sage-500">
-          Thanks for reaching out. We&apos;ll get back to you within 24 hours.
+          {forms.contact.successText}
         </p>
       </div>
     );
@@ -99,51 +102,50 @@ export default function ContactForm() {
       </div>
 
       <FormField
-        label="Name"
+        label={forms.labels.name}
         name="name"
         required
         value={formData.name}
         onChange={handleChange}
         error={errors.name}
-        placeholder="Your full name"
+        placeholder={forms.placeholders.name}
       />
       <FormField
-        label="Email"
+        label={forms.labels.email}
         name="email"
         type="email"
         required
         value={formData.email}
         onChange={handleChange}
         error={errors.email}
-        placeholder="you@example.com"
+        placeholder={forms.placeholders.email}
       />
       <FormField
-        label="Phone"
+        label={forms.labels.phone}
         name="phone"
         type="tel"
         value={formData.phone}
         onChange={handleChange}
-        placeholder="Optional"
+        placeholder={forms.placeholders.phone}
       />
       <FormField
-        label="Message"
+        label={forms.labels.message}
         name="message"
         type="textarea"
         required
         value={formData.message}
         onChange={handleChange}
         error={errors.message}
-        placeholder="How can we help?"
+        placeholder={forms.placeholders.message}
       />
 
       <Button type="submit" disabled={status === "submitting"}>
-        {status === "submitting" ? "Sending..." : "Send Message"}
+        {status === "submitting" ? forms.sending : forms.contact.submitButton}
       </Button>
 
       {status === "error" && (
         <p className="text-sm text-red-600">
-          Something went wrong. Please try again or email us at
-          hello@theyogastudio.com.
+          {forms.submitError}
         </p>
       )}
     </form>
